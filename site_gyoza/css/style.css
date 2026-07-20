@@ -1,0 +1,478 @@
+@import url(reset.css);
+img { vertical-align: bottom; }
+
+body {
+	font-family: YuGothic,"Yu Gothic","游ゴシック体","游ゴシック","Hiragino Kaku Gothic ProN","HiraKakuPro-W3","メイリオ",Meiryo,Verdana,sans-serif;
+	font-size: 16px;
+	line-height: 1;
+}
+
+
+
+.dela-gothic-one-regular {
+  font-family: "Dela Gothic One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;      /* 他の要素より上に表示させる */
+  background: #fff;   /* 背景を透過させないために指定 */
+  width: 100%;
+    border-bottom: 3px solid #000;
+}
+
+.head_logo{
+  height: 80px;
+  width: auto;
+}
+
+
+.navi_list {
+  font-size: 32px;
+  color: #000;
+  display: flex;
+  margin: 0px 16px;
+  margin-left: auto;
+}
+
+.navi_list li {
+  margin: 0px 32px;
+}
+
+.navi_list li:hover {
+  color: orange;
+}
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+  border-bottom: 3px solid #000;
+}
+
+.text_flow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 25s linear infinite;
+  color: #505050;
+}
+
+.flow_item {
+  white-space: nowrap;
+  padding-right: 2rem;
+  /* 2つの文言の“間” */
+  font-size: clamp(24px, 6vw, 56px);
+  /* font-weight: 1000; */
+  font-family: Dela Gothic One;
+  color: #505050;
+}
+
+/* 2個目の先頭が1個目の先頭位置に来るまで移動させる */
+@keyframes marquee {
+  0% {transform: translateX(0);}
+  100% {transform: translateX(-50%);}
+}
+
+/* ===== 画像がdiv幅に必ず収まる（重要） ===== */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+.top img {
+  width: 100%;
+  height: auto;
+}
+
+
+/* ===== header（既存でもOKだが、画像サイズだけ補強） ===== */
+.head_image {
+  height: 80px;
+  width: auto;
+}
+
+/* .head_image img {
+  height: 100%;
+  width: auto;
+} */
+
+/* ===== marquee（完成イメージ寄せ：黒く太く） ===== */
+.text_flow {
+  color: #000;
+}
+
+.flow_item {
+  color: #000;
+  font-size: clamp(28px, 6vw, 72px);
+  font-family: "Dela Gothic One", sans-serif;
+}
+
+/* ===== ここが本丸：完成イメージのコラージュ配置 ===== */
+.top {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 52%;
+  overflow: hidden;
+}
+
+.top_center {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.top_center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* --- frame（線の枠） --- */
+.frame {
+  max-width: 14400px;
+  margin: 0 auto;
+  background: #fff;
+
+  /* 上下線 */
+  border-top: 3px solid #111;
+  border-bottom: 3px solid #111;
+
+  display: grid;
+  grid-template-columns: 270px 1fr 270px;
+  /* 左右のレール幅 */
+}
+
+/* 左右レール（縦線） */
+.frame__col--left {
+  border-right: 1px solid #111;
+}
+
+.frame__col--right {
+  border-left: 1px solid #111;
+}
+
+/* 中央の“箱” */
+.frame__col--main {
+  border-left: 2px solid #111;
+  border-right: 2px solid #111;
+  padding: 56px 64px;
+}
+
+.cont_image {
+  grid-area: image;
+  width: 100%;
+  max-width: 300px;
+align-self: start;
+}
+
+.content__title {
+  font-size: 24px;
+  line-height: 1.6;
+  grid-area: title;
+  margin-bottom: 8px;
+  align-self: start;
+}
+
+.content__text {
+  grid-area: text;
+  font-size: 16px;
+  line-height: 2;
+  align-self: start;
+}
+
+.content__title2 {
+  font-size: 24px;
+  line-height: 2;
+  margin-bottom: 8px;
+  align-self: start;
+}
+
+.content__text2 {
+  font-size: 16px;
+  line-height: 2;
+  align-self: start;
+}
+
+.cont_image2 {
+  grid-area: image;
+  width: 100%;
+  max-width: 300px;
+align-self: start;
+}
+
+.content__grid {
+  display: grid;
+  grid-template-areas:
+    "image title"
+    "image text";
+  grid-template-rows: auto 1fr;
+  column-gap: 40px;
+  row-gap: 8px;
+  align-items: start;
+}
+
+.content__grid2 {
+  display: grid;
+  grid-template-areas:
+    "title image"
+    "text  image";
+  grid-template-rows: auto 1fr;
+  margin: 48px 0px;
+  column-gap: 40px;
+  row-gap: 8px;
+  align-items: start;
+}
+
+.cont_image,
+.cont_image2 {
+  grid-area: image;
+}
+
+.content__title,
+.content__title2 {
+  grid-area: title;
+}
+
+.content__text,
+.content__text2 {
+  grid-area: text;
+}
+
+
+.content__link {
+  font-size: 24px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.content__arrow {
+  width: 25px;
+  height: 25px;
+}
+
+.ttl {
+  font-size: 32px;
+  text-align: center;
+  border-bottom: 3px solid #000;
+  padding: 24px 0 16px 0;
+}
+
+.menu_list {
+  background-color: #E26C0B;
+  display: flex;
+  justify-content: center;
+}
+
+.list1,
+.list2,
+.list3 {
+  width: 450px;
+  padding: 70px 0px;
+  color: #fff;
+}
+
+.list1,
+.list2 {
+  border-right: 4px solid #fff;
+}
+
+
+.menu_list>div:last-child {
+  border-right: none;
+}
+
+.menu_img {
+  width: 350px;
+  height: 350px;
+  margin: 0 auto;
+}
+
+.menu_img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.menu_name {
+  font-size: 24px;
+  margin: 40px 0px 20px 0px;
+  text-align: center;
+}
+
+.menu_text {
+  font-size: 16px;
+  line-height: 2;
+  padding: 0px 40px;
+}
+
+.link2 {
+  padding: 50px 30px 40px 0px;
+  border-bottom: 3px solid #000;
+}
+
+.content__link2 {
+  font-size: 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.content__arrow {
+  width: 50px;
+  height: 0 auto;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 3px solid #000;
+}
+
+.map{
+  margin: 30px;
+}
+
+.info_sm {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  margin: 50px 0px;
+}
+
+.info_block {
+  display: flex;
+  flex-direction: column;
+}
+
+.info_ttl {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  /* 少しだけ強調 */
+}
+
+.info_main {
+  font-size: 16px;
+  margin: 4px;
+}
+
+.back {
+  height: 750px;
+  width: 0 auto;
+  background-color: #E26C0B;
+  border-bottom: 3px solid #000;
+}
+
+.news_block {
+  display: flex;
+  justify-content: center;
+  gap: 90px;
+
+}
+
+.news_cont1,
+.news_cont2 {
+  width: 480px;
+  height: 0 auto;
+  margin: 64px 0px 0px 0px;
+}
+
+.ttl_online{
+  text-align: center;
+  font-size: 32px;
+  text-align: center;
+  border-bottom: 3px solid #000;
+}
+
+.btn{
+  width: 800px;
+  height: 80px;
+  background-color: #000;
+  border-radius: 20px;
+  margin: 40px auto; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover{
+  box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+  transform: translateY(2px);
+}
+
+.btn_text{
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.footer{
+  background-color:black;
+  text-align: right;
+}
+
+.copy{
+  color: #fff;
+    padding: 28px 36px 28px 0px;
+}
+
+
+/* menuのページ */
+.menu_center{
+  padding-bottom: 32px;
+    border-bottom: 3px solid #000;
+}
+
+.top2 {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 47.3%;
+  overflow: hidden;
+}
+
+.menu2{
+    border-bottom: 3px solid #000;
+}
+
+
+
+
+/* SP用 */
+
+
+
+
+
+
+
+
+/* PC用 */
+@media screen and (min-width:960px) {
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+}
