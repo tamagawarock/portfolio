@@ -1,424 +1,852 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ishizu Hiromasa — Web Designer Portfolio</title>
+/* =========================================================
+   Ishizu Hiromasa — Portfolio Styles
+   テーマ値は :root の変数に集約（旧 tailwind.config.js 相当）
+   ========================================================= */
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+:root {
+  /* --- Surface / Background --- */
+  --background: #fdf8f8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f7f3f2;
+  --surface-container-highest: #e5e2e1;
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="style.css" />
-</head>
+  /* --- Text / Brand --- */
+  --primary: #000000;
+  --on-primary: #ffffff;
+  --secondary: #5e5e5e;
+  --on-surface-variant: #444748;
 
-<body>
+  /* --- Lines --- */
+  --outline: #747878;
+  --outline-variant: #c4c7c7;
 
-  <!-- ============================== -->
-  <!-- Top Navigation                -->
-  <!-- ============================== -->
-  <nav class="nav" aria-label="Main Navigation">
-    <div class="nav__inner wrap">
-      <a href="#" class="brand">Ishizu Hiromasa</a>
+  /* --- Accent --- */
+  --accent-blue: #0055ff;
 
-      <ul class="nav__links">
-        <li><a href="#works" class="nav__link">Works</a></li>
-        <li><a href="#about" class="nav__link">About</a></li>
-        <li><a href="#skills" class="nav__link">Skills</a></li>
-        <li><a href="#contact" class="nav__link">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+  /* --- Contact (dark) --- */
+  --dark-bg: #1a1a1a;
+  --dark-fg: #f9f9f9;
 
-  <main class="main">
+  /* --- Spacing --- */
+  --margin-x: 24px;   /* mobile 左右余白 */
+  --gutter: 32px;     /* グリッド間隔 */
+  --max-width: 1440px;
 
-    <!-- ============================== -->
-    <!-- Hero Section                  -->
-    <!-- ============================== -->
-    <section id="home" class="hero wrap">
-      <div class="hero__line"></div>
+  /* --- Fonts --- */
+  --font-display: "Inter", sans-serif;   /* 見出し・数字・ラベル */
+  --font-body: "Noto Sans JP", sans-serif;
+}
 
-      <div class="hero__grid grid">
-        <div class="hero__content">
-          <p class="eyebrow">Web Designer Portfolio / Tokyo</p>
+@media (min-width: 768px) {
+  :root {
+    --margin-x: 64px; /* desktop 左右余白 */
+  }
+}
 
-          <h1 class="hero__title">
-            課題を見つけ、<br />
-            伝わる体験に変える。
-          </h1>
+/* =========================================================
+   Reset / Base
+   ========================================================= */
 
-          <p class="lead">
-            営業で培った顧客理解と事業視点を生かし、目的から考えるWebデザインをつくります。
-          </p>
+*,
+*::before,
+*::after { box-sizing: border-box; }
 
-          <div class="hero__actions">
-            <a href="#works" class="btn btn--primary">View My Works</a>
-            <a href="#about" class="btn btn--secondary">About Me</a>
-          </div>
-        </div>
-      </div>
-    </section>
+* { margin: 0; }
 
-    <!-- ============================== -->
-    <!-- Works Section                 -->
-    <!-- ============================== -->
-    <section id="works" class="section wrap">
+html { scroll-behavior: smooth; }
 
-      <div class="grid">
-        <div class="section-head">
-          <h2 class="section-title section-title--accent">Works</h2>
-          <p>課題の整理から情報設計、ビジュアルデザインまで、制作のプロセスと意図を紹介します。</p>
-        </div>
-      </div>
+body {
+  background: var(--background);
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
 
-      <!-- Asymmetric Editorial Grid for Projects -->
-      <div class="grid projects">
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; padding: 0; }
+img { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; }
 
-        <!-- Project 1 (Large left) -->
-        <article class="project project--large-left">
-          <div class="project__image project__image--wide">
-            <div class="project__photo">
-              <img src="image/work1+.png" alt="Hibi macchaのサイトデザイン">
-            </div>
-            <div class="project__overlay"></div>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span>2026</span>
-              <span class="meta-divider"></span>
-              <span>Corporate Website Redesign</span>
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
 
+/* =========================================================
+   Layout helpers
+   ========================================================= */
 
-            </div>
-            <h3 class="project__title">抹茶リブランディング サイト構築</h3>
-            <p class="project__desc">古い構造を見直し、新たなターゲットに響く情報設計と、信頼感のあるビジュアルへ刷新しました。</p>
-            <div class="tags">
-              <span class="tag">Design</span>
-              <span class="tag">Figma</span>
-              <span class="tag">HTML/CSS</span>
-            </div>
-            <a href="#" class="link-arrow">
-              View Project
-              <span class="material-symbols-outlined icon">arrow_forward</span>
-            </a>
-          </div>
-        </article>
+/* ページ幅の中央寄せ + 左右余白 */
+.wrap {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--margin-x);
+}
 
-        <!-- Project 2 (Standard right, offset) -->
-        <article class="project project--small-right">
-          <div class="project__image">
-            <div class="project__photo"><a href="image/work1.png"></a></div>
-            <div class="project__overlay"></div>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span>2026</span>
-              <span class="meta-divider"></span>
-              <span>SHOP PAGE</span>
-            </div>
-            <h3 class="project__title">餃子屋のホームページ構築</h3>
-            <p class="project__desc">興味関心向上を目的としたLP。来店への導線を最適化しました。</p>
-            <div class="tags">
-              <span class="tag">Design</span>
-              <span class="tag">Research</span>
-            </div>
-            <a href="#" class="link-arrow">
-              View Project
-              <span class="material-symbols-outlined icon">arrow_forward</span>
-            </a>
-          </div>
-        </article>
+/* 標準セクション（上下余白付き） */
+.section {
+  padding-block: 128px;
+}
+@media (min-width: 768px) {
+  .section { padding-block: 160px; }
+}
 
-        <!-- Project 3 (Standard left) -->
-        <article class="project project--small-left">
-          <div class="project__image">
-            <div class="project__photo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVcwO0rY7ofFCsX2wAX1_oyVCi19dOmJLReASgHIAHwTbaeTqUt_CSuSyu20lFD_jnBzx1QfI4nggNKqu8WX2DfDMwnEt7p4zfVICGvK0zzD1XvzJTkVdgno0BFESwEisWSmmxTfXInLj1zl9s5OlmTtOPDWUtFz73TWX5jQVpZZwtvt1QIxOu0zjD0G5yzREvQr5RGwP-osFtSXBR7zLkGT9C7lFhsi4MEPleXldr10yBede6FK-otA')"></div>
-            <div class="project__overlay"></div>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span>2023</span>
-              <span class="meta-divider"></span>
-              <span>Weather-linked Promotion</span>
-              <span class="meta-divider"></span>
-              <span>Planner / Designer</span>
-            </div>
-            <h3 class="project__title">気象連動型プロモーション</h3>
-            <p class="project__desc">天候データに基づきクリエイティブを動的に変更し、来店意欲を高める施策を設計しました。</p>
-            <div class="tags">
-              <span class="tag">API</span>
-              <span class="tag">Marketing</span>
-            </div>
-            <a href="#" class="link-arrow">
-              View Project
-              <span class="material-symbols-outlined icon">arrow_forward</span>
-            </a>
-          </div>
-        </article>
+.section--line { border-top: 1px solid var(--outline-variant); }
+.section--muted { background: var(--surface-container-lowest); }
 
-        <!-- Project 4 (Large right, offset) -->
-        <article class="project project--large-right">
-          <div class="project__image project__image--wide">
-            <div class="project__photo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNxPTdugrq68IxsYNg4zrF5EtPVUVDIAJkCWYMz4t_wNcjFn2LdICsbPrD1f7nJ1kFIKZ1qN8FqipQCKm20OdewLjdvI0V98E6dGKq9TVGUI2Qn4TwdTI1IxC9f-L8ZIGsvR1M3FFsnaBtEY2MHssPrq8x1hp1CQRNmlgvoY5v-9W7RjYtQpiTcom0mjCRMv7Cu7zmQ7tcxnLIzRT_ya-wplOMY4ppFxT3B1xB1f7oafBTHPYc5qCrfQ')"></div>
-            <div class="project__overlay"></div>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span>2024</span>
-              <span class="meta-divider"></span>
-              <span>Service UI Concept</span>
-              <span class="meta-divider"></span>
-              <span>UI/UX Designer</span>
-            </div>
-            <h3 class="project__title">次世代サービスUIコンセプト</h3>
-            <p class="project__desc">複雑なデータ管理を直感的に操作できる、ダッシュボードのUIプロトタイプを構築しました。</p>
-            <div class="tags">
-              <span class="tag">UI/UX</span>
-              <span class="tag">Prototyping</span>
-            </div>
-            <a href="#" class="link-arrow">
-              View Project
-              <span class="material-symbols-outlined icon">arrow_forward</span>
-            </a>
-          </div>
-        </article>
+/* 12カラムグリッド（モバイルは2カラム） */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gutter);
+}
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(12, 1fr); }
+}
 
-      </div>
-    </section>
+/* =========================================================
+   共通タイポ
+   ========================================================= */
 
-    <!-- ============================== -->
-    <!-- About Section                  -->
-    <!-- ============================== -->
-    <section id="about" class="section section--line wrap">
-      <div class="grid">
+/* 小さな英字ラベル（メタ情報） */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--secondary);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
 
-        <!-- Photo/Visual Left -->
-        <div class="about__photo">
-          <img
-            class="about__img"
-            src="image/person.png"
-          />
-        </div>
+/* 大リード文 */
+.lead {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 32px;
+  letter-spacing: 0.02em;
+  color: var(--on-surface-variant);
+  max-width: 42rem;
+}
 
-        <!-- Text Right -->
-        <div class="about__text">
-          <h2 class="section-title section-title--accent">About Me</h2>
+/* セクション見出し（h2） */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--primary);
+}
+.section-title--accent {
+  border-left: 4px solid var(--accent-blue);
+  padding-left: 16px;
+}
+.section-title--center { text-align: center; }
 
-          <h3 class="about__name">石津 浩雅 <span class="about__role">Web Designer / Advertising Sales</span></h3>
+/* 「View Project →」等の矢印リンク */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--primary);
+  transition: color 0.2s;
+}
+.link-arrow:hover { color: var(--accent-blue); }
+.link-arrow .icon {
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+.link-arrow:hover .icon { transform: translateX(4px); }
 
-          <div class="prose">
-            <p>広告営業としてクライアントの課題解決に奔走する中で、「作って終わり」ではなく「事業成長に貢献する」デザインの重要性に気づきました。</p>
-            <p>単に見た目を美しくするだけでなく、なぜそれを作るのかという「目的」から逆算し、ユーザーにとって使いやすく、クライアントのビジネス目標を達成するための情報設計とビジュアル表現を追求しています。</p>
-          </div>
+/* =========================================================
+   Navigation
+   ========================================================= */
 
-          <!-- Minimalist Timeline -->
-          <div class="timeline">
-            <div class="timeline__item">
-              <div class="timeline__dot"></div>
-              <span class="timeline__date">2018 - Present</span>
-              <h4 class="timeline__title">Advertising Sales Agency</h4>
-              <p class="timeline__desc">B2B営業として数百社のクライアントを担当。課題のヒアリングから提案、プロジェクト進行管理までを経験。</p>
-            </div>
-            <div class="timeline__item">
-              <div class="timeline__dot"></div>
-              <span class="timeline__date">2023 - Present</span>
-              <h4 class="timeline__title">Transition to Web Design</h4>
-              <p class="timeline__desc">デジタルスクールにてWebデザイン、UI/UXの基礎から実践までを体系的に学習。並行して自主制作および小規模プロジェクトに参画。</p>
-            </div>
-          </div>
-        </div>
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  background: var(--background);
+  border-bottom: 1px solid var(--outline-variant);
+}
 
-      </div>
-    </section>
+.nav__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
 
-    <!-- ============================== -->
-    <!-- Strengths Section              -->
-    <!-- ============================== -->
-    <section class="section section--line section--muted wrap">
+.brand {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
 
-      <div class="strengths__head">
-        <h2 class="section-title section-title--center">My Strengths</h2>
-        <p>営業経験から導き出された、デザインへのアプローチ</p>
-      </div>
+.nav__links {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+@media (min-width: 768px) {
+  .nav__links { display: flex; }
+}
 
-      <div class="grid">
-        <div class="strength-card">
-          <div class="strength-card__num">01</div>
-          <h3 class="strength-card__title">顧客理解</h3>
-          <p class="strength-card__desc">ヒアリングを通じてクライアントの真の課題を引き出し、ユーザーの視点に立って、誰に何を伝えるべきかを明確にします。</p>
-        </div>
-        <div class="strength-card strength-card--mid">
-          <div class="strength-card__num">02</div>
-          <h3 class="strength-card__title">情報整理</h3>
-          <p class="strength-card__desc">複雑な要件を整理し、ユーザーが迷わず目的を達成できる導線と、優先順位に基づいた情報設計（ワイヤーフレーム構築）を行います。</p>
-        </div>
-        <div class="strength-card strength-card--low">
-          <div class="strength-card__num">03</div>
-          <h3 class="strength-card__title">事業視点</h3>
-          <p class="strength-card__desc">KPIを意識し、ビジネス目標の達成（CVR向上やブランド認知）に繋がる、目的志向のビジュアルデザインを提案します。</p>
-        </div>
-      </div>
-    </section>
+.nav__link {
+  color: var(--secondary);
+  transition: color 0.2s;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.nav__link:hover { color: var(--primary); }
+.nav__link.is-active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
 
-    <!-- ============================== -->
-    <!-- Skills Section                 -->
-    <!-- ============================== -->
-    <section id="skills" class="section section--line wrap">
-      <h2 class="section-title section-title--center skills__title">Skills &amp; Tools</h2>
+/* コンテンツを固定ナビ分だけ下げる */
+.main { padding-top: 80px; }
 
-      <div class="grid">
-        <div class="skills__col">
+/* =========================================================
+   Buttons (Hero CTA)
+   ========================================================= */
 
-          <!-- Design Category -->
-          <div class="skill-group">
-            <h3 class="skill-group__title">Design / Prototyping</h3>
-            <div class="skill-list">
-              <div class="skill">
-                <span class="skill__name">Figma</span>
-                <span class="badge">Production</span>
-              </div>
-              <div class="skill">
-                <span class="skill__name">Illustrator</span>
-                <span class="badge">Production</span>
-              </div>
-              <div class="skill">
-                <span class="skill__name">Photoshop</span>
-                <span class="badge">Production</span>
-              </div>
-              <div class="skill">
-                <span class="skill__name">UI/UX Design</span>
-                <span class="badge">Practical</span>
-              </div>
-            </div>
-          </div>
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  width: fit-content;
+  border: 1px solid transparent;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn--primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn--primary:hover { background: var(--accent-blue); }
+.btn--secondary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--outline);
+}
+.btn--secondary:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
 
-          <!-- Front-end Category -->
-          <div class="skill-group">
-            <h3 class="skill-group__title">Front-end Development</h3>
-            <div class="skill-list">
-              <div class="skill">
-                <span class="skill__name">HTML / CSS</span>
-                <span class="badge">Production</span>
-              </div>
-              <div class="skill">
-                <span class="skill__name">JavaScript</span>
-                <span class="badge badge--outline">Learning</span>
-              </div>
-              <div class="skill">
-                <span class="skill__name">WordPress</span>
-                <span class="badge">Practical</span>
-              </div>
-            </div>
-          </div>
+/* =========================================================
+   Hero
+   ========================================================= */
 
-          <!-- Business Category -->
-          <div class="skill-group">
-            <h3 class="skill-group__title">Business / Soft Skills</h3>
-            <div class="skill-list">
-              <div class="skill">
-                <span class="skill__name">Client Communication</span>
-                <span class="badge badge--solid">Expert</span>
-              </div>
-              <div class="skill">
-                <span class="skill__name">Project Management</span>
-                <span class="badge badge--solid">Expert</span>
-              </div>
-              <div class="skill">
-                <span class="skill__name">Requirement Definition</span>
-                <span class="badge badge--solid">Expert</span>
-              </div>
-            </div>
-          </div>
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  background-image:
+    linear-gradient(to right, rgba(116, 120, 120, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(116, 120, 120, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
 
-        </div>
-      </div>
-    </section>
+/* 縦のアクセント線 */
+.hero__line {
+  position: absolute;
+  left: 25%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--outline-variant);
+  opacity: 0.5;
+  display: none;
+  z-index: 0;
+}
+@media (min-width: 768px) {
+  .hero__line { display: block; }
+}
 
-    <!-- ============================== -->
-    <!-- Contact Section                -->
-    <!-- ============================== -->
-    <section id="contact" class="section contact">
-      <div class="wrap grid">
+.hero__grid { position: relative; z-index: 10; width: 100%; }
 
-        <div class="contact__intro">
-          <div>
-            <h2 class="contact__title">Let's Work Together</h2>
-            <p class="contact__desc">プロジェクトのご相談や、ポートフォリオに関するお問い合わせなど、お気軽にご連絡ください。</p>
-          </div>
-          <div class="contact__info">
-            <p>Tokyo, Japan</p>
-            <a href="mailto:hello@example.com" class="contact__email">hello@example.com</a>
-          </div>
-        </div>
+.hero__content {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+@media (min-width: 768px) {
+  .hero__content { grid-column: span 8; }
+}
 
-        <div class="contact__form-wrap">
-          <form class="form">
-            <div class="field">
-              <label for="name" class="field__label">Name</label>
-              <input id="name" name="name" type="text" placeholder="お名前" class="field__input" />
-            </div>
-            <div class="field">
-              <label for="company" class="field__label">Organization</label>
-              <input id="company" name="company" type="text" placeholder="貴社名" class="field__input" />
-            </div>
-            <div class="field">
-              <label for="email" class="field__label">Email</label>
-              <input id="email" name="email" type="email" placeholder="メールアドレス" class="field__input" />
-            </div>
-            <div class="field">
-              <label for="message" class="field__label">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="お問い合わせ内容" class="field__input"></textarea>
-            </div>
-            <button type="submit" class="contact__submit">Send Message</button>
-          </form>
-        </div>
+.hero__title {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 52px;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: var(--primary);
+}
+@media (min-width: 768px) {
+  .hero__title {
+    font-size: 80px;
+    line-height: 90px;
+    letter-spacing: -0.04em;
+  }
+}
 
-      </div>
-    </section>
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 32px;
+}
+@media (min-width: 640px) {
+  .hero__actions { flex-direction: row; }
+}
 
-  </main>
+/* =========================================================
+   Works
+   ========================================================= */
 
-  <!-- ============================== -->
-  <!-- Footer                         -->
-  <!-- ============================== -->
-  <footer class="footer">
-    <div class="footer__inner wrap">
-      <div class="brand">Ishizu Hiromasa</div>
-      <div class="footer__copy">© 2024 Ishizu Hiromasa</div>
-      <a href="#" class="footer__top">
-        Back to Top
-        <span class="material-symbols-outlined icon">arrow_upward</span>
-      </a>
-    </div>
-  </footer>
+/* セクション導入ブロック（見出し + 説明） */
+.section-head {
+  grid-column: span 2;
+  margin-bottom: 80px;
+}
+@media (min-width: 768px) {
+  .section-head { grid-column: span 6; }
+}
+.section-head .section-title { margin-bottom: 24px; }
+.section-head p {
+  font-size: 18px;
+  line-height: 32px;
+  letter-spacing: 0.02em;
+  color: var(--secondary);
+}
 
-  <!-- スクロール位置に応じてナビの現在地をハイライト -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('.nav__link');
+/* プロジェクトの非対称グリッド */
+.projects {
+  row-gap: 128px;
+}
 
-      const onScroll = () => {
-        let current = '';
-        sections.forEach((section) => {
-          if (window.scrollY >= section.offsetTop - 200) {
-            current = section.getAttribute('id');
-          }
-        });
+.project {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+/* 各カードの配置（PC時） */
+@media (min-width: 768px) {
+  .project--large-left  { grid-column: span 7; }
+  .project--small-right { grid-column: 9 / span 4; margin-top: 128px; }
+  .project--small-left  { grid-column: span 4; }
+  .project--large-right { grid-column: 6 / span 7; margin-top: -64px; }
+}
 
-        navLinks.forEach((link) => {
-          const isActive = link.getAttribute('href') === `#${current}`;
-          link.classList.toggle('is-active', isActive);
-        });
-      };
+.project__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--surface-container-highest);
+  overflow: hidden;
+}
+.project__image--wide { aspect-ratio: 4 / 3; }
 
-      window.addEventListener('scroll', onScroll);
-      onScroll();
-    });
-  </script>
+.project__photo {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.project:hover .project__photo {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
 
-</body>
-</html>
+.project__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-blue);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.project:hover .project__overlay { opacity: 0.05; }
+
+.project__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* メタ情報の行（年 / 種別 / 役割） */
+.project__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.meta-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--outline-variant);
+}
+
+.project__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--primary);
+  transition: color 0.2s;
+}
+.project:hover .project__title { color: var(--accent-blue); }
+
+.project__desc {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--on-surface-variant);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* タグ */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.tag {
+  font-size: 12px;
+  line-height: 16px;
+  border: 1px solid var(--outline-variant);
+  padding: 4px 8px;
+  color: var(--secondary);
+}
+
+.project .link-arrow { margin-top: 16px; }
+
+/* =========================================================
+   About
+   ========================================================= */
+
+.about__photo {
+  grid-column: span 2;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .about__photo { grid-column: span 5; }
+}
+.about__img {
+width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  filter: grayscale(1);
+  transition: filter 0.7s;
+}
+.about__img:hover { filter: grayscale(0); }
+
+.about__text {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .about__text { grid-column: 7 / span 6; }
+}
+.about__text .section-title { margin-bottom: 32px; }
+
+.about__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 40px;
+}
+.about__role {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secondary);
+  margin-left: 16px;
+}
+
+/* 本文ブロック */
+.prose {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 経歴タイムライン */
+.timeline {
+  margin-top: 64px;
+  padding-left: 16px;
+  border-left: 1px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.timeline__item {
+  position: relative;
+  padding-left: 32px;
+}
+.timeline__dot {
+  position: absolute;
+  left: -5px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+}
+.timeline__date {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--secondary);
+  margin-bottom: 4px;
+}
+.timeline__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.timeline__desc {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--on-surface-variant);
+}
+
+/* =========================================================
+   Strengths
+   ========================================================= */
+
+.strengths__head {
+  margin-bottom: 80px;
+  text-align: center;
+}
+.strengths__head .section-title { margin-bottom: 0; }
+.strengths__head p {
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--secondary);
+  margin-top: 16px;
+}
+
+.strength-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid var(--outline-variant);
+  transition: border-color 0.3s;
+}
+.strength-card:hover { border-color: var(--accent-blue); }
+@media (min-width: 768px) {
+  .strength-card { grid-column: span 4; }
+  .strength-card--mid { margin-top: 48px; }
+  .strength-card--low { margin-top: 96px; }
+}
+
+.strength-card__num {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--outline-variant);
+  opacity: 0.3;
+  margin-bottom: 24px;
+  transition: color 0.3s;
+}
+.strength-card:hover .strength-card__num { color: var(--accent-blue); }
+
+.strength-card__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+.strength-card__desc {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--on-surface-variant);
+  margin-top: auto;
+}
+
+/* =========================================================
+   Skills
+   ========================================================= */
+
+.skills__title {
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+.skills__col {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+@media (min-width: 768px) {
+  .skills__col { grid-column: 3 / span 8; }
+}
+
+.skill-group {
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: 32px;
+}
+.skill-group__title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 24px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--primary);
+  padding: 8px 16px;
+}
+.skill__name {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--primary);
+}
+
+/* ステータスバッジ */
+.badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--surface-container-highest);
+  color: var(--secondary);
+}
+.badge--outline {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+}
+.badge--solid {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* =========================================================
+   Contact
+   ========================================================= */
+
+.contact {
+  background: var(--dark-bg);
+  color: var(--dark-fg);
+}
+.contact__inner { grid-column: auto; }
+
+.contact__intro {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+@media (min-width: 768px) {
+  .contact__intro { grid-column: span 5; margin-bottom: 0; }
+}
+
+.contact__title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+.contact__desc {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--outline-variant);
+  max-width: 24rem;
+  margin-bottom: 48px;
+}
+.contact__info {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--outline-variant);
+}
+.contact__info p { margin-bottom: 8px; }
+.contact__email {
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+.contact__email:hover { color: #ffffff; }
+
+.contact__form-wrap { grid-column: span 2; }
+@media (min-width: 768px) {
+  .contact__form-wrap { grid-column: 7 / span 6; }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field__label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--outline-variant);
+}
+.field__input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--outline-variant);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding: 12px 0;
+  transition: border-color 0.2s;
+}
+.field__input::placeholder { color: rgba(255, 255, 255, 0.4); }
+.field__input:focus {
+  outline: none;
+  border-bottom-color: var(--accent-blue);
+}
+textarea.field__input { resize: none; }
+
+.contact__submit {
+  background: var(--accent-blue);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding: 16px 32px;
+  margin-top: 16px;
+  width: fit-content;
+  border: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+.contact__submit:hover {
+  background: #ffffff;
+  color: var(--dark-bg);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.footer {
+  background: var(--background);
+  border-top: 1px solid var(--outline-variant);
+  padding-block: 64px;
+}
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+@media (min-width: 768px) {
+  .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+.footer__copy {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  color: var(--secondary);
+}
+.footer__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  color: var(--secondary);
+  transition: color 0.2s;
+}
+.footer__top:hover { color: var(--primary); }
+.footer__top .icon { font-size: 16px; }
+
+/* =========================================================
+   Accessibility
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
