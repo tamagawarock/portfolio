@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishizu Hiromasa — Web Designer Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================== -->
+  <!-- Top Navigation                -->
+  <!-- ============================== -->
+  <nav class="nav" aria-label="Main Navigation">
+    <div class="nav__inner wrap">
+      <a href="#" class="brand">Ishizu Hiromasa</a>
+
+      <ul class="nav__links">
+        <li><a href="#works" class="nav__link">Works</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ============================== -->
+    <!-- Hero Section                  -->
+    <!-- ============================== -->
+    <section id="home" class="hero wrap">
+      <div class="hero__line"></div>
+
+      <div class="hero__grid grid">
+        <div class="hero__content">
+          <p class="eyebrow">Web Designer Portfolio / Tokyo</p>
+
+          <h1 class="hero__title">
+            課題を見つけ、<br />
+            伝わる体験に変える。
+          </h1>
+
+          <p class="lead">
+            営業で培った顧客理解と事業視点を生かし、目的から考えるWebデザインをつくります。
+          </p>
+
+          <div class="hero__actions">
+            <a href="#works" class="btn btn--primary">View My Works</a>
+            <a href="#about" class="btn btn--secondary">About Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- Works Section                 -->
+    <!-- ============================== -->
+    <section id="works" class="section wrap">
+
+      <div class="grid">
+        <div class="section-head">
+          <h2 class="section-title section-title--accent">Works</h2>
+          <p>課題の整理から情報設計、ビジュアルデザインまで、制作のプロセスと意図を紹介します。</p>
+        </div>
+      </div>
+
+      <!-- Asymmetric Editorial Grid for Projects -->
+      <div class="grid projects">
+
+        <!-- Project 1 (Large left) -->
+        <article class="project project--large-left">
+          <div class="project__image project__image--wide">
+            <div class="project__photo">
+              <img src="image/work1+.png" alt="Hibi macchaのサイトデザイン">
+            </div>
+            <div class="project__overlay"></div>
+          </div>
+          <div class="project__body">
+            <div class="project__meta">
+              <span>2026</span>
+              <span class="meta-divider"></span>
+              <span>Corporate Website Redesign</span>
+
+
+            </div>
+            <h3 class="project__title">抹茶リブランディング サイト構築</h3>
+            <p class="project__desc">古い構造を見直し、新たなターゲットに響く情報設計と、信頼感のあるビジュアルへ刷新しました。</p>
+            <div class="tags">
+              <span class="tag">Design</span>
+              <span class="tag">Figma</span>
+              <span class="tag">HTML/CSS</span>
+            </div>
+            <a href="#" class="link-arrow">
+              View Project
+              <span class="material-symbols-outlined icon">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 (Standard right, offset) -->
+        <article class="project project--small-right">
+          <div class="project__image">
+            <div class="project__photo"><a href="image/work1.png"></a></div>
+            <div class="project__overlay"></div>
+          </div>
+          <div class="project__body">
+            <div class="project__meta">
+              <span>2026</span>
+              <span class="meta-divider"></span>
+              <span>SHOP PAGE</span>
+            </div>
+            <h3 class="project__title">餃子屋のホームページ構築</h3>
+            <p class="project__desc">興味関心向上を目的としたLP。来店への導線を最適化しました。</p>
+            <div class="tags">
+              <span class="tag">Design</span>
+              <span class="tag">Research</span>
+            </div>
+            <a href="#" class="link-arrow">
+              View Project
+              <span class="material-symbols-outlined icon">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 (Standard left) -->
+        <article class="project project--small-left">
+          <div class="project__image">
+            <div class="project__photo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVcwO0rY7ofFCsX2wAX1_oyVCi19dOmJLReASgHIAHwTbaeTqUt_CSuSyu20lFD_jnBzx1QfI4nggNKqu8WX2DfDMwnEt7p4zfVICGvK0zzD1XvzJTkVdgno0BFESwEisWSmmxTfXInLj1zl9s5OlmTtOPDWUtFz73TWX5jQVpZZwtvt1QIxOu0zjD0G5yzREvQr5RGwP-osFtSXBR7zLkGT9C7lFhsi4MEPleXldr10yBede6FK-otA')"></div>
+            <div class="project__overlay"></div>
+          </div>
+          <div class="project__body">
+            <div class="project__meta">
+              <span>2023</span>
+              <span class="meta-divider"></span>
+              <span>Weather-linked Promotion</span>
+              <span class="meta-divider"></span>
+              <span>Planner / Designer</span>
+            </div>
+            <h3 class="project__title">気象連動型プロモーション</h3>
+            <p class="project__desc">天候データに基づきクリエイティブを動的に変更し、来店意欲を高める施策を設計しました。</p>
+            <div class="tags">
+              <span class="tag">API</span>
+              <span class="tag">Marketing</span>
+            </div>
+            <a href="#" class="link-arrow">
+              View Project
+              <span class="material-symbols-outlined icon">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4 (Large right, offset) -->
+        <article class="project project--large-right">
+          <div class="project__image project__image--wide">
+            <div class="project__photo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNxPTdugrq68IxsYNg4zrF5EtPVUVDIAJkCWYMz4t_wNcjFn2LdICsbPrD1f7nJ1kFIKZ1qN8FqipQCKm20OdewLjdvI0V98E6dGKq9TVGUI2Qn4TwdTI1IxC9f-L8ZIGsvR1M3FFsnaBtEY2MHssPrq8x1hp1CQRNmlgvoY5v-9W7RjYtQpiTcom0mjCRMv7Cu7zmQ7tcxnLIzRT_ya-wplOMY4ppFxT3B1xB1f7oafBTHPYc5qCrfQ')"></div>
+            <div class="project__overlay"></div>
+          </div>
+          <div class="project__body">
+            <div class="project__meta">
+              <span>2024</span>
+              <span class="meta-divider"></span>
+              <span>Service UI Concept</span>
+              <span class="meta-divider"></span>
+              <span>UI/UX Designer</span>
+            </div>
+            <h3 class="project__title">次世代サービスUIコンセプト</h3>
+            <p class="project__desc">複雑なデータ管理を直感的に操作できる、ダッシュボードのUIプロトタイプを構築しました。</p>
+            <div class="tags">
+              <span class="tag">UI/UX</span>
+              <span class="tag">Prototyping</span>
+            </div>
+            <a href="#" class="link-arrow">
+              View Project
+              <span class="material-symbols-outlined icon">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- About Section                  -->
+    <!-- ============================== -->
+    <section id="about" class="section section--line wrap">
+      <div class="grid">
+
+        <!-- Photo/Visual Left -->
+        <div class="about__photo">
+          <img
+            class="about__img"
+            src="image/person.png"
+          />
+        </div>
+
+        <!-- Text Right -->
+        <div class="about__text">
+          <h2 class="section-title section-title--accent">About Me</h2>
+
+          <h3 class="about__name">石津 浩雅 <span class="about__role">Web Designer / Advertising Sales</span></h3>
+
+          <div class="prose">
+            <p>広告営業としてクライアントの課題解決に奔走する中で、「作って終わり」ではなく「事業成長に貢献する」デザインの重要性に気づきました。</p>
+            <p>単に見た目を美しくするだけでなく、なぜそれを作るのかという「目的」から逆算し、ユーザーにとって使いやすく、クライアントのビジネス目標を達成するための情報設計とビジュアル表現を追求しています。</p>
+          </div>
+
+          <!-- Minimalist Timeline -->
+          <div class="timeline">
+            <div class="timeline__item">
+              <div class="timeline__dot"></div>
+              <span class="timeline__date">2018 - Present</span>
+              <h4 class="timeline__title">Advertising Sales Agency</h4>
+              <p class="timeline__desc">B2B営業として数百社のクライアントを担当。課題のヒアリングから提案、プロジェクト進行管理までを経験。</p>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__dot"></div>
+              <span class="timeline__date">2023 - Present</span>
+              <h4 class="timeline__title">Transition to Web Design</h4>
+              <p class="timeline__desc">デジタルスクールにてWebデザイン、UI/UXの基礎から実践までを体系的に学習。並行して自主制作および小規模プロジェクトに参画。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- Strengths Section              -->
+    <!-- ============================== -->
+    <section class="section section--line section--muted wrap">
+
+      <div class="strengths__head">
+        <h2 class="section-title section-title--center">My Strengths</h2>
+        <p>営業経験から導き出された、デザインへのアプローチ</p>
+      </div>
+
+      <div class="grid">
+        <div class="strength-card">
+          <div class="strength-card__num">01</div>
+          <h3 class="strength-card__title">顧客理解</h3>
+          <p class="strength-card__desc">ヒアリングを通じてクライアントの真の課題を引き出し、ユーザーの視点に立って、誰に何を伝えるべきかを明確にします。</p>
+        </div>
+        <div class="strength-card strength-card--mid">
+          <div class="strength-card__num">02</div>
+          <h3 class="strength-card__title">情報整理</h3>
+          <p class="strength-card__desc">複雑な要件を整理し、ユーザーが迷わず目的を達成できる導線と、優先順位に基づいた情報設計（ワイヤーフレーム構築）を行います。</p>
+        </div>
+        <div class="strength-card strength-card--low">
+          <div class="strength-card__num">03</div>
+          <h3 class="strength-card__title">事業視点</h3>
+          <p class="strength-card__desc">KPIを意識し、ビジネス目標の達成（CVR向上やブランド認知）に繋がる、目的志向のビジュアルデザインを提案します。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- Skills Section                 -->
+    <!-- ============================== -->
+    <section id="skills" class="section section--line wrap">
+      <h2 class="section-title section-title--center skills__title">Skills &amp; Tools</h2>
+
+      <div class="grid">
+        <div class="skills__col">
+
+          <!-- Design Category -->
+          <div class="skill-group">
+            <h3 class="skill-group__title">Design / Prototyping</h3>
+            <div class="skill-list">
+              <div class="skill">
+                <span class="skill__name">Figma</span>
+                <span class="badge">Production</span>
+              </div>
+              <div class="skill">
+                <span class="skill__name">Illustrator</span>
+                <span class="badge">Production</span>
+              </div>
+              <div class="skill">
+                <span class="skill__name">Photoshop</span>
+                <span class="badge">Production</span>
+              </div>
+              <div class="skill">
+                <span class="skill__name">UI/UX Design</span>
+                <span class="badge">Practical</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Front-end Category -->
+          <div class="skill-group">
+            <h3 class="skill-group__title">Front-end Development</h3>
+            <div class="skill-list">
+              <div class="skill">
+                <span class="skill__name">HTML / CSS</span>
+                <span class="badge">Production</span>
+              </div>
+              <div class="skill">
+                <span class="skill__name">JavaScript</span>
+                <span class="badge badge--outline">Learning</span>
+              </div>
+              <div class="skill">
+                <span class="skill__name">WordPress</span>
+                <span class="badge">Practical</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Category -->
+          <div class="skill-group">
+            <h3 class="skill-group__title">Business / Soft Skills</h3>
+            <div class="skill-list">
+              <div class="skill">
+                <span class="skill__name">Client Communication</span>
+                <span class="badge badge--solid">Expert</span>
+              </div>
+              <div class="skill">
+                <span class="skill__name">Project Management</span>
+                <span class="badge badge--solid">Expert</span>
+              </div>
+              <div class="skill">
+                <span class="skill__name">Requirement Definition</span>
+                <span class="badge badge--solid">Expert</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- Contact Section                -->
+    <!-- ============================== -->
+    <section id="contact" class="section contact">
+      <div class="wrap grid">
+
+        <div class="contact__intro">
+          <div>
+            <h2 class="contact__title">Let's Work Together</h2>
+            <p class="contact__desc">プロジェクトのご相談や、ポートフォリオに関するお問い合わせなど、お気軽にご連絡ください。</p>
+          </div>
+          <div class="contact__info">
+            <p>Tokyo, Japan</p>
+            <a href="mailto:hello@example.com" class="contact__email">hello@example.com</a>
+          </div>
+        </div>
+
+        <div class="contact__form-wrap">
+          <form class="form">
+            <div class="field">
+              <label for="name" class="field__label">Name</label>
+              <input id="name" name="name" type="text" placeholder="お名前" class="field__input" />
+            </div>
+            <div class="field">
+              <label for="company" class="field__label">Organization</label>
+              <input id="company" name="company" type="text" placeholder="貴社名" class="field__input" />
+            </div>
+            <div class="field">
+              <label for="email" class="field__label">Email</label>
+              <input id="email" name="email" type="email" placeholder="メールアドレス" class="field__input" />
+            </div>
+            <div class="field">
+              <label for="message" class="field__label">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="お問い合わせ内容" class="field__input"></textarea>
+            </div>
+            <button type="submit" class="contact__submit">Send Message</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================== -->
+  <!-- Footer                         -->
+  <!-- ============================== -->
+  <footer class="footer">
+    <div class="footer__inner wrap">
+      <div class="brand">Ishizu Hiromasa</div>
+      <div class="footer__copy">© 2024 Ishizu Hiromasa</div>
+      <a href="#" class="footer__top">
+        Back to Top
+        <span class="material-symbols-outlined icon">arrow_upward</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- スクロール位置に応じてナビの現在地をハイライト -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav__link');
+
+      const onScroll = () => {
+        let current = '';
+        sections.forEach((section) => {
+          if (window.scrollY >= section.offsetTop - 200) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute('href') === `#${current}`;
+          link.classList.toggle('is-active', isActive);
+        });
+      };
+
+      window.addEventListener('scroll', onScroll);
+      onScroll();
+    });
+  </script>
+
+</body>
+</html>
