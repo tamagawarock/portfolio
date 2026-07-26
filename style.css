@@ -379,6 +379,12 @@ button { font: inherit; cursor: pointer; }
   opacity: 0.9;
 }
 
+.project__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .project__overlay {
   position: absolute;
   inset: 0;
@@ -457,15 +463,15 @@ button { font: inherit; cursor: pointer; }
 
 .about__photo {
   grid-column: span 2;
-  height: 600px;
+  width: 100%;
 }
 @media (min-width: 768px) {
   .about__photo { grid-column: span 5; }
 }
 .about__img {
-  width: 100%;
+width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; 
   filter: grayscale(1);
   transition: filter 0.7s;
 }
@@ -844,4 +850,3 @@ textarea.field__input { resize: none; }
     scroll-behavior: auto !important;
   }
 }
-
