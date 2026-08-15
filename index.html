@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUSUBI Inc. | ムスビ株式会社</title>
+<meta name="description" content="つなぐことで、カルチャーは生まれる。東京・原宿発、タレント／クリエイティブ／ブランドをつなぐカルチャーエージェンシー。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MUSUBI Inc. | ムスビ株式会社">
+<meta property="og:description" content="つなぐことで、カルチャーは生まれる。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   MUSUBI Inc. — Culture Agency Site
+   ------------------------------------------------------------
+   00. Design Tokens
+   01. Base / Reset
+   02. Utility (placeholder art, marquee, buttons)
+   03. Layout : Loading / Header / Menu / Side Rails
+   04. Page   : Hero
+   05. Page   : Statement
+   06. Page   : Marquee Band
+   07. Page   : News
+   08. Page   : Recruit / Contact
+   09. Page   : Talent (collage)
+   10. Page   : Solution / Brand
+   11. Layout : Footer
+   12. Responsive
+   ============================================================ */
+
+/* ---------- 00. Design Tokens ---------- */
+:root{
+  --ink:      #0E0E12;   /* 基準の黒 */
+  --paper:    #FFFFFF;   /* 背景の白 */
+  --mist:     #F1F0F5;   /* 面を分けるグレー */
+  --pink:     #FF2E93;   /* アクセント1 */
+  --blue:     #2B4CFF;   /* アクセント2 */
+  --lemon:    #FFDE3A;   /* アクセント3 */
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --rail: 34px;          /* 左右の縦マーキー帯の幅 */
+  --header-h: 76px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --ease: cubic-bezier(.19,1,.22,1);
+}
+
+/* ---------- 01. Base / Reset ---------- */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-jp);
+  font-weight:500;
+  line-height:1.9;
+  letter-spacing:.02em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.is-locked{ overflow:hidden; }
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+h1,h2,h3,p,figure,ul{ margin:0; padding:0; }
+ul{ list-style:none; }
+:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; }
+
+.wrap{ padding-inline:var(--gutter); max-width:1440px; margin-inline:auto; }
+.en{ font-family:var(--font-display); font-weight:800; font-variation-settings:"wdth" 112,"wght" 800; }
+.mono{ font-family:var(--font-mono); font-size:11px; letter-spacing:.16em; }
+
+/* ---------- 02. Utility ---------- */
+
+/* プレースホルダー画像：本番では <img> に差し替えてください */
+.ph{
+  position:relative; overflow:hidden;
+  background-color:var(--c1,#999);
+  background-image:
+    radial-gradient(58% 68% at var(--px,18%) var(--py,22%), var(--c2,#fff) 0%, transparent 62%),
+    radial-gradient(48% 58% at var(--qx,86%) var(--qy,26%), var(--c3,#000) 0%, transparent 58%),
+    conic-gradient(from var(--ang,200deg) at var(--ox,62%) var(--oy,92%), var(--c2,#fff), var(--c1,#999), var(--c3,#000), var(--c2,#fff));
+  isolation:isolate;
+}
+.ph::after{
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  opacity:.30; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ph--a{ --c1:#FF2E93; --c2:#FFDE3A; --c3:#2B4CFF; --ang:20deg;  --ox:28%; --oy:14%; --px:74%; --py:66%; --qx:12%; --qy:82%; }
+.ph--b{ --c1:#2B4CFF; --c2:#7BE0FF; --c3:#0E0E12; --ang:305deg; --ox:82%; --oy:20%; --px:22%; --py:30%; --qx:70%; --qy:88%; }
+.ph--c{ --c1:#FFDE3A; --c2:#FFFFFF; --c3:#FF6A3D; --ang:150deg; --ox:16%; --oy:78%; --px:62%; --py:18%; --qx:88%; --qy:64%; }
+.ph--d{ --c1:#12C2A0; --c2:#EBFF7A; --c3:#0E4B5A; --ang:250deg; --ox:70%; --oy:76%; --px:18%; --py:24%; --qx:52%; --qy:12%; }
+.ph--e{ --c1:#8A4BFF; --c2:#FF9ED2; --c3:#150B33; --ang:60deg;  --ox:40%; --oy:36%; --px:84%; --py:78%; --qx:24%; --qy:60%; }
+.ph--f{ --c1:#FF6A3D; --c2:#FFE7B8; --c3:#B3125C; --ang:200deg; --ox:58%; --oy:90%; --px:26%; --py:20%; --qx:80%; --qy:44%; }
+.ph--g{ --c1:#0E0E12; --c2:#6E7CFF; --c3:#FF2E93; --ang:335deg; --ox:24%; --oy:58%; --px:66%; --py:76%; --qx:36%; --qy:12%; }
+.ph--h{ --c1:#E8E4DC; --c2:#FFFFFF; --c3:#9AA3B2; --ang:110deg; --ox:88%; --oy:44%; --px:34%; --py:70%; --qx:18%; --qy:16%; }
+
+/* 縦横比 */
+.r-1{ aspect-ratio:1/1; } .r-43{ aspect-ratio:4/3; }
+.r-34{ aspect-ratio:3/4; } .r-169{ aspect-ratio:16/9; }
+
+/* 水平マーキー */
+.marquee{ display:flex; overflow:hidden; width:100%; }
+.marquee__row{ display:flex; flex:0 0 auto; animation:slide 38s linear infinite; }
+.marquee--rev .marquee__row{ animation-direction:reverse; }
+@keyframes slide{ from{ transform:translate3d(0,0,0);} to{ transform:translate3d(-100%,0,0);} }
+
+/* ボタン */
+.btn{
+  display:inline-flex; align-items:center; gap:14px;
+  padding:15px 28px; border:1px solid currentColor; border-radius:999px;
+  font-family:var(--font-display); font-weight:700; font-variation-settings:"wdth" 100,"wght" 700;
+  font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+  position:relative; overflow:hidden; transition:color .5s var(--ease);
+}
+.btn span{ position:relative; z-index:1; }
+.btn::before{
+  content:""; position:absolute; inset:0; background:var(--ink);
+  transform:translateY(101%); transition:transform .5s var(--ease);
+}
+.btn:hover{ color:var(--paper); }
+.btn:hover::before{ transform:translateY(0); }
+.btn--light::before{ background:var(--paper); }
+.btn--light:hover{ color:var(--ink); }
+.btn__dot{ width:6px; height:6px; border-radius:50%; background:var(--pink); position:relative; z-index:1; }
+
+/* セクション見出しラベル */
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+}
+.eyebrow::before{ content:""; width:22px; height:1px; background:currentColor; }
+
+/* スクロール表示アニメーション */
+.rv{ opacity:0; transform:translateY(34px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+.rv.is-in{ opacity:1; transform:none; }
+.rv[data-d="1"]{ transition-delay:.09s; } .rv[data-d="2"]{ transition-delay:.18s; }
+.rv[data-d="3"]{ transition-delay:.27s; } .rv[data-d="4"]{ transition-delay:.36s; }
+
+/* ---------- 03. Loading ---------- */
+.loading{
+  position:fixed; inset:0; z-index:200; background:var(--ink); color:var(--paper);
+  display:grid; place-items:center;
+  transition:clip-path 1s var(--ease);
+  clip-path:inset(0 0 0 0);
+}
+.loading.is-done{ clip-path:inset(0 0 100% 0); pointer-events:none; }
+.loading__word{
+  font-family:var(--font-display); font-weight:900; font-variation-settings:"wdth" 120,"wght" 900;
+  font-size:clamp(38px,9vw,110px); letter-spacing:-.02em; line-height:1;
+  display:flex; overflow:hidden;
+}
+.loading__word i{
+  font-style:normal; display:block; transform:translateY(110%);
+  animation:up .8s var(--ease) forwards;
+}
+@keyframes up{ to{ transform:translateY(0); } }
+.loading__num{
+  position:absolute; bottom:6vh; right:var(--gutter);
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.2em;
+}
+
+/* ---------- 03. Header ---------- */
+.header{
+  position:fixed; top:0; left:0; right:0; z-index:120;
+  height:var(--header-h);
+  display:flex; align-items:center; justify-content:space-between;
+  padding-inline:calc(var(--rail) + 18px);
+  mix-blend-mode:normal;
+  transition:background .4s var(--ease), box-shadow .4s var(--ease);
+}
+.header.is-stuck{ background:rgba(255,255,255,.88); backdrop-filter:blur(14px); box-shadow:0 1px 0 rgba(14,14,18,.08); }
+.header__logo{
+  font-family:var(--font-display); font-weight:900; font-variation-settings:"wdth" 118,"wght" 900;
+  font-size:20px; letter-spacing:-.01em; display:flex; align-items:center; gap:9px;
+}
+.header__logo b{ width:11px; height:11px; border-radius:50%; background:var(--pink); display:block; }
+.header__nav{ display:flex; align-items:center; gap:30px; }
+.header__nav a{
+  font-family:var(--font-display); font-weight:700; font-variation-settings:"wdth" 100,"wght" 700;
+  font-size:11px; letter-spacing:.16em; position:relative; padding-block:4px;
+}
+.header__nav a::after{
+  content:""; position:absolute; left:0; bottom:0; width:100%; height:1px; background:currentColor;
+  transform:scaleX(0); transform-origin:right; transition:transform .45s var(--ease);
+}
+.header__nav a:hover::after{ transform:scaleX(1); transform-origin:left; }
+.burger{
+  width:46px; height:46px; border-radius:50%; border:1px solid rgba(14,14,18,.25);
+  display:grid; place-content:center; gap:5px; transition:background .4s var(--ease), border-color .4s var(--ease);
+}
+.burger i{ display:block; width:17px; height:1.5px; background:var(--ink); transition:transform .45s var(--ease), background .3s; }
+.burger:hover{ background:var(--ink); border-color:var(--ink); }
+.burger:hover i{ background:var(--paper); }
+body.is-menu .burger i:nth-child(1){ transform:translateY(3.25px) rotate(45deg); }
+body.is-menu .burger i:nth-child(2){ transform:translateY(-3.25px) rotate(-45deg); }
+
+/* ---------- 03. Fullscreen Menu ---------- */
+.menu{
+  position:fixed; inset:0; z-index:110; background:var(--ink); color:var(--paper);
+  clip-path:inset(0 0 100% 0); transition:clip-path .85s var(--ease);
+  display:flex; flex-direction:column; justify-content:center;
+  padding:calc(var(--header-h) + 20px) var(--gutter) 40px;
+}
+body.is-menu .menu{ clip-path:inset(0 0 0 0); }
+.menu__list li{ overflow:hidden; }
+.menu__list a{
+  display:block; font-family:var(--font-display);
+  font-weight:900; font-variation-settings:"wdth" 118,"wght" 900;
+  font-size:clamp(38px,8.5vw,104px); line-height:1.06; letter-spacing:-.02em;
+  transform:translateY(110%); transition:transform .8s var(--ease), color .3s;
+}
+body.is-menu .menu__list a{ transform:translateY(0); }
+body.is-menu .menu__list li:nth-child(1) a{ transition-delay:.14s; }
+body.is-menu .menu__list li:nth-child(2) a{ transition-delay:.20s; }
+body.is-menu .menu__list li:nth-child(3) a{ transition-delay:.26s; }
+body.is-menu .menu__list li:nth-child(4) a{ transition-delay:.32s; }
+body.is-menu .menu__list li:nth-child(5) a{ transition-delay:.38s; }
+.menu__list a:hover{ color:var(--pink); }
+.menu__foot{
+  margin-top:auto; display:flex; flex-wrap:wrap; gap:18px 34px; justify-content:space-between;
+  align-items:flex-end; padding-top:40px; border-top:1px solid rgba(255,255,255,.16);
+}
+.menu__sns{ display:flex; gap:22px; }
+.menu__sns a{ font-family:var(--font-mono); font-size:11px; letter-spacing:.16em; }
+.menu__sns a:hover{ color:var(--lemon); }
+
+/* ---------- 03. Side Rails（縦マーキー：本サイトの署名要素） ---------- */
+.rail{
+  position:fixed; top:0; bottom:0; width:var(--rail); z-index:90;
+  background:var(--ink); color:var(--paper);
+  overflow:hidden; display:flex; justify-content:center;
+  pointer-events:none;
+}
+.rail--l{ left:0; } .rail--r{ right:0; }
+.rail__track{
+  writing-mode:vertical-rl;
+  font-family:var(--font-display); font-weight:700; font-variation-settings:"wdth" 90,"wght" 700;
+  font-size:11px; letter-spacing:.34em; text-transform:uppercase;
+  animation:railmove 30s linear infinite;
+  white-space:nowrap;
+}
+.rail--r .rail__track{ animation-direction:reverse; }
+@keyframes railmove{ from{ transform:translateY(0);} to{ transform:translateY(-50%);} }
+.rail__track em{ font-style:normal; color:var(--pink); }
+
+/* ---------- 04. Hero ---------- */
+.hero{
+  padding:calc(var(--header-h) + 26px) calc(var(--rail) + var(--gutter)) 90px;
+  position:relative;
+}
+.hero__lead{ font-size:12px; letter-spacing:.06em; margin-bottom:26px; color:#5B5B66; }
+.hero__stage{ position:relative; }
+.hero__card{
+  position:relative; border-radius:4px; overflow:hidden;
+  box-shadow:0 30px 70px -30px rgba(14,14,18,.55);
+}
+.hero__card--main{ --rot:-1.6deg; width:min(100%,880px); aspect-ratio:16/10; }
+.hero__card--sub{ --rot:3.4deg; position:absolute; right:0; top:8%; width:min(40%,370px); aspect-ratio:3/4; }
+/* .rv の transform:none で傾きが消えないよう、カードだけ個別指定 */
+.hero__card.rv{ transform:translateY(34px) rotate(var(--rot,0deg)); }
+.hero__card.rv.is-in{ transform:rotate(var(--rot,0deg)); }
+.hero__flyer{
+  position:absolute; inset:0; z-index:3; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center; color:#fff;
+  text-shadow:0 2px 30px rgba(0,0,0,.35); padding:20px;
+}
+.hero__flyer small{ font-family:var(--font-mono); font-size:11px; letter-spacing:.28em; }
+.hero__flyer strong{
+  font-family:var(--font-display); font-weight:900; font-variation-settings:"wdth" 124,"wght" 900;
+  font-size:clamp(40px,7.4vw,104px); line-height:.92; letter-spacing:-.03em; display:block; margin:10px 0 14px;
+}
+.hero__flyer span{ font-family:var(--font-display); font-weight:700; font-variation-settings:"wdth" 100,"wght" 700; font-size:clamp(13px,1.6vw,20px); letter-spacing:.1em; }
+.hero__cap{
+  display:flex; gap:16px; align-items:baseline; margin-top:28px; flex-wrap:wrap;
+  border-top:1px solid rgba(14,14,18,.14); padding-top:14px;
+}
+.hero__cap b{ font-weight:700; font-size:13px; }
+.hero__cap .mono{ color:#7A7A86; }
+
+/* ---------- 05. Statement ---------- */
+.statement{
+  padding:clamp(90px,14vw,180px) calc(var(--rail) + var(--gutter));
+  background:var(--paper);
+}
+.statement__lines{ display:grid; gap:2px; }
+.stline{
+  position:relative; font-family:var(--font-display);
+  font-weight:900; font-variation-settings:"wdth" 108,"wght" 900;
+  font-size:clamp(30px,6.6vw,86px); line-height:1.08; letter-spacing:-.025em;
+  color:transparent; -webkit-text-stroke:1.2px rgba(14,14,18,.34);
+}
+.stline i{
+  font-style:normal; position:absolute; inset:0; color:var(--ink);
+  -webkit-text-stroke:0; clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);
+}
+.statement__body{
+  margin-top:clamp(36px,5vw,62px); display:grid; gap:34px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start;
+}
+.statement__jp{ font-size:clamp(19px,2.4vw,30px); font-weight:700; line-height:1.75; letter-spacing:.01em; }
+.statement__jp em{ font-style:normal; background:linear-gradient(transparent 62%, var(--lemon) 62%); }
+.statement__txt{ font-size:14px; line-height:2.15; color:#4A4A55; max-width:46ch; }
+.statement__txt .btn{ margin-top:26px; color:var(--ink); }
+
+/* ---------- 06. Marquee Band ---------- */
+.band{ padding-block:0; background:var(--ink); }
+.band__row{ padding-block:10px; }
+.band__row + .band__row{ padding-top:0; }
+.band__item{ width:26vw; min-width:220px; margin-right:10px; border-radius:3px; }
+.band__word{
+  color:var(--paper); font-family:var(--font-display);
+  font-weight:900; font-variation-settings:"wdth" 120,"wght" 900;
+  font-size:clamp(40px,7vw,96px); line-height:1; letter-spacing:-.02em;
+  padding:22px 0 26px; white-space:nowrap;
+}
+.band__word em{ font-style:normal; color:transparent; -webkit-text-stroke:1.4px var(--paper); }
+.band__word span{ color:var(--pink); }
+
+/* ---------- 07. News ---------- */
+.news{ padding:clamp(80px,11vw,150px) calc(var(--rail) + var(--gutter)); background:var(--mist); }
+.news__head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:clamp(34px,5vw,60px); }
+.news__ttl{ font-family:var(--font-display); font-weight:900; font-variation-settings:"wdth" 116,"wght" 900; font-size:clamp(44px,8vw,120px); line-height:.9; letter-spacing:-.03em; }
+.news__grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px); }
+/* 意図的に高さと位置をずらしたスキャッター配置 */
+.card{ display:block; }
+.card--1{ grid-column:2 / span 4; }
+.card--2{ grid-column:7 / span 4; margin-top:-34px; }
+.card--3{ grid-column:1 / span 4; margin-top:40px; }
+.card--4{ grid-column:6 / span 5; }
+.card--5{ grid-column:2 / span 5; }
+.card--6{ grid-column:8 / span 3; margin-top:-24px; }
+.card--7{ grid-column:1 / span 4; margin-top:20px; }
+.card--8{ grid-column:6 / span 5; margin-top:-40px; }
+.card__thumb{ position:relative; border-radius:3px; overflow:hidden; }
+.card__thumb .ph{ transition:transform .9s var(--ease); }
+.card:hover .card__thumb .ph{ transform:scale(1.06); }
+.card__cat{
+  position:absolute; z-index:4; left:10px; top:10px;
+  background:var(--paper); color:var(--ink);
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.14em;
+  padding:4px 10px; border-radius:999px;
+}
+.card__meta{ display:flex; gap:12px; align-items:center; margin-top:14px; color:#7A7A86; }
+.card__ttl{ font-size:14px; font-weight:700; line-height:1.8; margin-top:4px; }
+.card:hover .card__ttl{ color:var(--blue); }
+
+/* ---------- 08. Recruit / Contact ---------- */
+.duo{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,3vw,40px); padding:0 calc(var(--rail) + var(--gutter)) clamp(80px,11vw,140px); background:var(--mist); }
+.tile{
+  position:relative; overflow:hidden; border-radius:4px; aspect-ratio:16/7;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px;
+  text-align:center; padding:24px;
+}
+.tile--light{ background:var(--paper); }
+.tile--dark{ background:var(--ink); color:var(--paper); }
+.tile__ttl{ font-family:var(--font-display); font-weight:900; font-variation-settings:"wdth" 116,"wght" 900; font-size:clamp(24px,3.6vw,46px); letter-spacing:-.01em; position:relative; z-index:2; }
+.tile__sub{ font-size:12px; color:inherit; opacity:.7; position:relative; z-index:2; }
+.tile::before{
+  content:""; position:absolute; inset:0; background:var(--pink);
+  transform:translateY(100%); transition:transform .7s var(--ease); z-index:1;
+}
+.tile:hover::before{ transform:translateY(0); }
+.tile:hover .tile__ttl,.tile:hover .tile__sub{ color:var(--paper); }
+
+/* ---------- 09. Talent（散らし配置コラージュ） ---------- */
+.talent{
+  position:relative; padding:clamp(120px,18vw,240px) calc(var(--rail) + var(--gutter));
+  background:var(--paper); overflow:hidden;
+}
+.collage{ position:absolute; inset:0; z-index:0; }
+.collage figure{
+  position:absolute; border-radius:3px; overflow:hidden;
+  box-shadow:0 18px 40px -22px rgba(14,14,18,.5);
+  will-change:transform;
+}
+/* 位置は % 指定。data-speed で視差量を制御 */
+.c1{ left:3%;  top:26%; width:12%; aspect-ratio:3/4;  transform:rotate(-6deg); }
+.c2{ left:15%; top:58%; width:14%; aspect-ratio:1/1;  transform:rotate(4deg); }
+.c3{ left:6%;  top:74%; width:11%; aspect-ratio:4/3;  transform:rotate(-3deg); }
+.c4{ left:24%; top:14%; width:10%; aspect-ratio:3/4;  transform:rotate(7deg); }
+.c5{ left:29%; top:78%; width:13%; aspect-ratio:16/10;transform:rotate(-5deg); }
+.c6{ right:4%; top:20%; width:13%; aspect-ratio:3/4;  transform:rotate(5deg); }
+.c7{ right:17%;top:56%; width:12%; aspect-ratio:1/1;  transform:rotate(-4deg); }
+.c8{ right:6%; top:72%; width:14%; aspect-ratio:4/3;  transform:rotate(3deg); }
+.c9{ right:26%;top:10%; width:9%;  aspect-ratio:3/4;  transform:rotate(-8deg); }
+.c10{ left:45%; top:80%; width:12%; aspect-ratio:16/10; transform:rotate(2deg); }
+.talent__inner{ position:relative; z-index:2; text-align:center; }
+.talent__ttl{
+  font-family:var(--font-display); font-weight:900; font-variation-settings:"wdth" 124,"wght" 900;
+  font-size:clamp(56px,13vw,190px); line-height:.86; letter-spacing:-.04em;
+}
+.talent__tags{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:8px 12px; margin:22px auto 30px; max-width:760px;
+}
+.talent__tags li{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.12em;
+  border:1px solid rgba(14,14,18,.24); border-radius:999px; padding:6px 14px;
+  background:rgba(255,255,255,.86); backdrop-filter:blur(6px);
+}
+.talent__tags li:nth-child(3n){ border-color:var(--pink); color:var(--pink); }
+
+/* ---------- 10. Solution / Brand ---------- */
+.pillar{
+  position:relative; min-height:88vh; display:grid; place-items:center;
+  padding:clamp(90px,12vw,160px) calc(var(--rail) + var(--gutter));
+  background:var(--ink); color:var(--paper); overflow:hidden;
+}
+.pillar__bg{ position:absolute; inset:0; z-index:0; opacity:.62; }
+.pillar__bg .ph{ position:absolute; border-radius:3px; }
+.b1{ left:2%; top:8%;  width:30%; aspect-ratio:16/10; }
+.b2{ right:4%;top:14%; width:22%; aspect-ratio:3/4; }
+.b3{ left:12%;bottom:6%;width:26%; aspect-ratio:4/3; }
+.b4{ right:8%;bottom:10%;width:28%;aspect-ratio:16/9; }
+.pillar::after{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:radial-gradient(60% 50% at 50% 50%, rgba(14,14,18,.86) 0%, rgba(14,14,18,.55) 100%);
+}
+.pillar__inner{ position:relative; z-index:2; text-align:center; }
+.pillar__ttl{
+  font-family:var(--font-display); font-weight:900; font-variation-settings:"wdth" 124,"wght" 900;
+  font-size:clamp(52px,12vw,180px); line-height:.86; letter-spacing:-.04em;
+}
+.pillar__list{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 26px; margin:24px 0 32px; }
+.pillar__list li{ font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; opacity:.86; }
+.pillar__list li::before{ content:"/ "; color:var(--pink); }
+.pillar--brand{ background:#12121a; }
+
+/* ---------- 11. Footer ---------- */
+.footer{ background:var(--paper); padding:clamp(80px,11vw,150px) calc(var(--rail) + var(--gutter)) 0; }
+.footer__top{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:40px; align-items:start; }
+.footer__nav li + li{ margin-top:2px; }
+.footer__nav a{
+  font-family:var(--font-display); font-weight:900; font-variation-settings:"wdth" 116,"wght" 900;
+  font-size:clamp(38px,6.6vw,86px); line-height:1; letter-spacing:-.03em;
+  display:inline-block; transition:transform .5s var(--ease), color .3s;
+}
+.footer__nav a:hover{ color:var(--pink); transform:translateX(14px); }
+.footer__cats{ display:grid; gap:14px; padding-top:14px; }
+.footer__cats div{ display:flex; flex-wrap:wrap; gap:6px 10px; }
+.footer__cats span{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.12em;
+  border:1px solid rgba(14,14,18,.2); border-radius:999px; padding:4px 11px;
+}
+.contact{
+  margin:clamp(50px,7vw,90px) 0 0; display:flex; justify-content:center;
+}
+.contact a{
+  width:clamp(150px,20vw,230px); aspect-ratio:1/1; border-radius:50%;
+  background:var(--ink); color:var(--paper); display:grid; place-content:center; text-align:center;
+  font-family:var(--font-display); font-weight:800; font-variation-settings:"wdth" 110,"wght" 800;
+  font-size:clamp(15px,2vw,22px); letter-spacing:.08em;
+  transition:transform .6s var(--ease), background .4s;
+}
+.contact a:hover{ transform:scale(1.07); background:var(--pink); }
+.contact a small{ display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.16em; opacity:.7; margin-top:6px; }
+.footer__info{
+  margin-top:clamp(50px,7vw,90px); padding:26px 0; border-top:1px solid rgba(14,14,18,.14);
+  display:flex; flex-wrap:wrap; gap:14px 34px; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; color:#6A6A76;
+}
+.footer__sns{ display:flex; gap:20px; }
+.footer__sns a:hover{ color:var(--ink); }
+
+/* ---------- 12. Responsive ---------- */
+@media (max-width:900px){
+  :root{ --rail:22px; --header-h:64px; }
+  .header__nav{ display:none; }
+  .hero__card--main{ aspect-ratio:4/5; }
+  .hero__card--sub{ position:relative; right:auto; top:auto; width:62%; margin:-16% 0 0 auto; }
+  .statement__body{ grid-template-columns:1fr; }
+  .news__grid{ grid-template-columns:repeat(6,1fr); gap:34px 18px; }
+  .card--1,.card--3,.card--5,.card--7{ grid-column:1 / span 4; }
+  .card--2,.card--4,.card--6,.card--8{ grid-column:3 / span 4; }
+  .card--2,.card--6,.card--8{ margin-top:0; }
+  .duo{ grid-template-columns:1fr; }
+  .tile{ aspect-ratio:16/9; }
+  .footer__top{ grid-template-columns:1fr; }
+  .collage figure{ width:22% !important; }
+  .c4,.c9,.c10{ display:none; }
+  .band__item{ width:52vw; }
+}
+@media (max-width:560px){
+  .talent{ padding-block:clamp(90px,26vw,160px); }
+  .collage figure{ width:26% !important; opacity:.9; }
+  .c3,.c7{ display:none; }
+  .menu__foot{ flex-direction:column; align-items:flex-start; }
+}
+
+/* モーション低減設定を尊重 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  html{ scroll-behavior:auto; }
+  .rv{ opacity:1; transform:none; }
+  .stline i{ clip-path:none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== Loading ===== -->
+<div class="loading" id="loading">
+  <div class="loading__word">
+    <i style="animation-delay:.05s">M</i><i style="animation-delay:.11s">U</i><i style="animation-delay:.17s">S</i><i style="animation-delay:.23s">U</i><i style="animation-delay:.29s">B</i><i style="animation-delay:.35s">I</i>
+  </div>
+  <div class="loading__num" id="loadNum">000</div>
+</div>
+
+<!-- ===== Side Rails ===== -->
+<div class="rail rail--l" aria-hidden="true">
+  <div class="rail__track">
+    NEWS <em>—</em> TALENT <em>—</em> SOLUTION <em>—</em> BRAND <em>—</em> CULTURE FROM HARAJUKU <em>—</em>
+    NEWS <em>—</em> TALENT <em>—</em> SOLUTION <em>—</em> BRAND <em>—</em> CULTURE FROM HARAJUKU <em>—</em>
+  </div>
+</div>
+<div class="rail rail--r" aria-hidden="true">
+  <div class="rail__track">
+    MUSUBI INC. <em>★</em> EST.2013 TOKYO <em>★</em> つなぐことで、カルチャーは生まれる <em>★</em>
+    MUSUBI INC. <em>★</em> EST.2013 TOKYO <em>★</em> つなぐことで、カルチャーは生まれる <em>★</em>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="header" id="header">
+  <a class="header__logo" href="#top"><b></b>MUSUBI</a>
+  <nav class="header__nav">
+    <a href="#news">NEWS</a>
+    <a href="#talent">TALENT</a>
+    <a href="#solution">SOLUTION</a>
+    <a href="#brand">BRAND</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu">
+    <i></i><i></i>
+  </button>
+</header>
+
+<!-- ===== Fullscreen Menu ===== -->
+<nav class="menu" id="menu" aria-hidden="true">
+  <ul class="menu__list">
+    <li><a href="#news">NEWS</a></li>
+    <li><a href="#talent">TALENT</a></li>
+    <li><a href="#solution">SOLUTION</a></li>
+    <li><a href="#brand">BRAND</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+  <div class="menu__foot">
+    <p class="mono">〒150-0001 東京都渋谷区神宮前0-0-0 MUSUBI BLDG.<br>TEL 03-0000-0000</p>
+    <div class="menu__sns">
+      <a href="#">INSTAGRAM</a><a href="#">X</a><a href="#">YOUTUBE</a><a href="#">TIKTOK</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ===== 04. Hero ===== -->
+  <section class="hero">
+    <p class="hero__lead rv">カルチャーをつくる人が集まる場所。<span class="mono">&nbsp;/&nbsp;SINCE 2013, HARAJUKU TOKYO</span></p>
+
+    <div class="hero__stage">
+      <figure class="hero__card hero__card--main ph ph--a rv" data-d="1">
+        <figcaption class="hero__flyer">
+          <small>MUSUBI PRESENTS</small>
+          <strong>MUSUBI<br>FES/26</strong>
+          <span>9.20 SUN &nbsp;/&nbsp; TOKYO GARDEN HALL</span>
+        </figcaption>
+      </figure>
+      <figure class="hero__card hero__card--sub ph ph--e rv" data-d="3"></figure>
+    </div>
+
+    <div class="hero__cap rv" data-d="2">
+      <span class="mono">PICK UP</span>
+      <b>MUSUBI FES 2026 チケット第1次先行、本日20時より受付開始</b>
+      <span class="mono">2026.08.09</span>
+    </div>
+  </section>
+
+  <!-- ===== 05. Statement ===== -->
+  <section class="statement" id="about">
+    <div class="statement__lines" id="stlines">
+      <div class="stline"><span>MAKE IT</span><i>MAKE IT</i></div>
+      <div class="stline"><span>TOGETHER,</span><i>TOGETHER,</i></div>
+      <div class="stline"><span>MAKE IT LAST.</span><i>MAKE IT LAST.</i></div>
+    </div>
+
+    <div class="statement__body">
+      <h2 class="statement__jp rv">流行を追うのではなく、<br><em>つなぐことで、カルチャーは生まれる。</em></h2>
+      <div class="statement__txt rv" data-d="1">
+        <p>
+          MUSUBIは、原宿を拠点にタレント・クリエイター・ブランドをつなぐカルチャーエージェンシーです。
+          アーティストのマネジメントから、イベントの企画運営、企業のブランド開発、海外展開まで。
+          点で終わりがちな熱量を線でつなぎ、10年後も残る文化に育てることを仕事にしています。
+        </p>
+        <a class="btn" href="#solution"><span class="btn__dot"></span><span>私たちについて</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06. Marquee Band ===== -->
+  <section class="band" aria-hidden="true">
+    <div class="marquee band__row">
+      <div class="marquee__row">
+        <div class="band__item ph ph--b r-169"></div><div class="band__item ph ph--c r-169"></div>
+        <div class="band__item ph ph--d r-169"></div><div class="band__item ph ph--f r-169"></div>
+        <div class="band__item ph ph--g r-169"></div>
+      </div>
+      <div class="marquee__row">
+        <div class="band__item ph ph--b r-169"></div><div class="band__item ph ph--c r-169"></div>
+        <div class="band__item ph ph--d r-169"></div><div class="band__item ph ph--f r-169"></div>
+        <div class="band__item ph ph--g r-169"></div>
+      </div>
+    </div>
+    <div class="marquee marquee--rev">
+      <div class="marquee__row"><p class="band__word">CULTURE&nbsp;<span>★</span>&nbsp;<em>PEOPLE</em>&nbsp;<span>★</span>&nbsp;BRAND&nbsp;<span>★</span>&nbsp;<em>TOKYO</em>&nbsp;<span>★</span>&nbsp;</p></div>
+      <div class="marquee__row"><p class="band__word">CULTURE&nbsp;<span>★</span>&nbsp;<em>PEOPLE</em>&nbsp;<span>★</span>&nbsp;BRAND&nbsp;<span>★</span>&nbsp;<em>TOKYO</em>&nbsp;<span>★</span>&nbsp;</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 07. News ===== -->
+  <section class="news" id="news">
+    <div class="news__head">
+      <h2 class="news__ttl rv">NEWS</h2>
+      <a class="btn rv" data-d="1" href="#"><span class="btn__dot"></span><span>すべて見る</span></a>
+    </div>
+
+    <div class="news__grid">
+      <a class="card card--1 rv" href="#">
+        <div class="card__thumb"><div class="ph ph--a r-43"></div><span class="card__cat">LIVE</span></div>
+        <div class="card__meta mono">2026.08.08</div>
+        <p class="card__ttl">「MUSUBI FES 2026」出演アーティスト第2弾を発表しました</p>
+      </a>
+      <a class="card card--2 rv" data-d="1" href="#">
+        <div class="card__thumb"><div class="ph ph--h r-34"></div><span class="card__cat">TALENT</span></div>
+        <div class="card__meta mono">2026.08.07</div>
+        <p class="card__ttl">モデル・七海あおいが写真集『あさやけ』を9月に刊行</p>
+      </a>
+      <a class="card card--3 rv" href="#">
+        <div class="card__thumb"><div class="ph ph--f r-1"></div><span class="card__cat">MOVIE</span></div>
+        <div class="card__meta mono">2026.08.05</div>
+        <p class="card__ttl">映画『まわるゆびわ』主題歌をHANABI CLUBが書き下ろし</p>
+      </a>
+      <a class="card card--4 rv" data-d="1" href="#">
+        <div class="card__thumb"><div class="ph ph--b r-43"></div><span class="card__cat">MEDIA</span></div>
+        <div class="card__meta mono">2026.08.04</div>
+        <p class="card__ttl">連載「東京の遊び方」がWEBマガジンMUSUBI JOURNALでスタート</p>
+      </a>
+      <a class="card card--5 rv" href="#">
+        <div class="card__thumb"><div class="ph ph--c r-169"></div><span class="card__cat">BRAND</span></div>
+        <div class="card__meta mono">2026.08.01</div>
+        <p class="card__ttl">原宿のセレクトショップ「KOKO」とのコラボレーションアイテムを発売</p>
+      </a>
+      <a class="card card--6 rv" data-d="1" href="#">
+        <div class="card__thumb"><div class="ph ph--e r-34"></div><span class="card__cat">CREATOR</span></div>
+        <div class="card__meta mono">2026.07.30</div>
+        <p class="card__ttl">クリエイター9名が新たにMUSUBIへ所属しました</p>
+      </a>
+      <a class="card card--7 rv" href="#">
+        <div class="card__thumb"><div class="ph ph--h r-43"></div><span class="card__cat">EVENT</span></div>
+        <div class="card__meta mono">2026.07.28</div>
+        <p class="card__ttl">飲食事業部が渋谷に喫茶「ムスビ商店」をオープン</p>
+      </a>
+      <a class="card card--8 rv" data-d="1" href="#">
+        <div class="card__thumb"><div class="ph ph--g r-169"></div><span class="card__cat">GLOBAL</span></div>
+        <div class="card__meta mono">2026.07.25</div>
+        <p class="card__ttl">ニューヨークにポップアップストア「MUSUBI NY」を期間限定オープン</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 08. Recruit / Contact ===== -->
+  <section class="duo">
+    <a class="tile tile--light rv" href="#">
+      <span class="tile__ttl">RECRUIT</span>
+      <span class="tile__sub">採用情報／中途・新卒ともに募集中です</span>
+    </a>
+    <a class="tile tile--dark rv" data-d="1" href="#contact">
+      <span class="tile__ttl">CONTACT</span>
+      <span class="tile__sub">お仕事のご相談・出演依頼はこちら</span>
+    </a>
+  </section>
+
+  <!-- ===== 09. Talent ===== -->
+  <section class="talent" id="talent">
+    <div class="collage" aria-hidden="true">
+      <figure class="c1  ph ph--a" data-speed="0.16"></figure>
+      <figure class="c2  ph ph--b" data-speed="-0.10"></figure>
+      <figure class="c3  ph ph--c" data-speed="0.22"></figure>
+      <figure class="c4  ph ph--d" data-speed="-0.18"></figure>
+      <figure class="c5  ph ph--e" data-speed="0.12"></figure>
+      <figure class="c6  ph ph--f" data-speed="-0.14"></figure>
+      <figure class="c7  ph ph--g" data-speed="0.20"></figure>
+      <figure class="c8  ph ph--h" data-speed="-0.09"></figure>
+      <figure class="c9  ph ph--b" data-speed="0.26"></figure>
+      <figure class="c10 ph ph--f" data-speed="-0.22"></figure>
+    </div>
+
+    <div class="talent__inner">
+      <p class="eyebrow rv">MANAGEMENT</p>
+      <h2 class="talent__ttl rv" data-d="1">TALENT</h2>
+      <ul class="talent__tags rv" data-d="2">
+        <li>ARTIST</li><li>MODEL</li><li>TALENT</li><li>ACTOR</li>
+        <li>CREATOR</li><li>YouTuber</li><li>TikToker</li><li>DJ</li>
+      </ul>
+      <a class="btn rv" data-d="3" href="#"><span class="btn__dot"></span><span>所属タレント一覧</span></a>
+    </div>
+  </section>
+
+  <!-- ===== 10. Solution ===== -->
+  <section class="pillar" id="solution">
+    <div class="pillar__bg" aria-hidden="true">
+      <div class="b1 ph ph--b"></div><div class="b2 ph ph--e"></div>
+      <div class="b3 ph ph--d"></div><div class="b4 ph ph--a"></div>
+    </div>
+    <div class="pillar__inner">
+      <p class="eyebrow rv">BUSINESS</p>
+      <h2 class="pillar__ttl rv" data-d="1">SOLUTION</h2>
+      <ul class="pillar__list rv" data-d="2">
+        <li>共同事業</li><li>プロデュース</li><li>イベント</li><li>クリエイティブ</li>
+        <li>タレントキャスティング</li><li>地方創生</li><li>海外PR</li>
+      </ul>
+      <a class="btn btn--light rv" data-d="3" href="#"><span class="btn__dot"></span><span>事業を見る</span></a>
+    </div>
+  </section>
+
+  <!-- ===== 10. Brand ===== -->
+  <section class="pillar pillar--brand" id="brand">
+    <div class="pillar__bg" aria-hidden="true">
+      <div class="b1 ph ph--c"></div><div class="b2 ph ph--g"></div>
+      <div class="b3 ph ph--f"></div><div class="b4 ph ph--h"></div>
+    </div>
+    <div class="pillar__inner">
+      <p class="eyebrow rv">OWNED</p>
+      <h2 class="pillar__ttl rv" data-d="1">BRAND</h2>
+      <ul class="pillar__list rv" data-d="2">
+        <li>IP</li><li>オリジナルブランド</li><li>ストア</li><li>メディア</li>
+      </ul>
+      <a class="btn btn--light rv" data-d="3" href="#"><span class="btn__dot"></span><span>ブランドを見る</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== 11. Footer ===== -->
+<footer class="footer" id="contact">
+  <div class="footer__top">
+    <ul class="footer__nav">
+      <li><a href="#news">NEWS</a></li>
+      <li><a href="#talent">TALENT</a></li>
+      <li><a href="#solution">SOLUTION</a></li>
+      <li><a href="#brand">BRAND</a></li>
+    </ul>
+    <div class="footer__cats">
+      <div><span>ARTIST</span><span>MODEL</span><span>TALENT</span><span>ACTOR</span><span>CREATOR</span><span>YouTuber</span><span>TikToker</span></div>
+      <div><span>共同事業</span><span>プロデュース</span><span>イベント</span><span>クリエイティブ</span><span>キャスティング</span><span>地方創生</span><span>海外PR</span></div>
+      <div><span>IP</span><span>オリジナルブランド</span><span>ストア</span><span>メディア</span></div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <a href="#">CONTACT<small>お問い合わせ</small></a>
+  </div>
+
+  <div class="footer__info">
+    <p>〒150-0001 東京都渋谷区神宮前0-0-0 MUSUBI BLDG. / TEL 03-0000-0000</p>
+    <div class="footer__sns"><a href="#">INSTAGRAM</a><a href="#">X</a><a href="#">YOUTUBE</a><a href="#">TIKTOK</a></div>
+    <p>&copy; MUSUBI Inc.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Loading ---------- */
+  var loading = document.getElementById('loading');
+  var loadNum = document.getElementById('loadNum');
+  var n = 0;
+  var timer = setInterval(function(){
+    n = Math.min(100, n + Math.ceil(Math.random()*9));
+    loadNum.textContent = String(n).padStart(3,'0');
+    if(n >= 100){ clearInterval(timer); }
+  }, 60);
+  document.body.classList.add('is-locked');
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      loading.classList.add('is-done');
+      document.body.classList.remove('is-locked');
+    }, reduce ? 100 : 1300);
+  });
+
+  /* ---------- Header : スクロールで背景を出す ---------- */
+  var header = document.getElementById('header');
+  function onScrollHeader(){
+    header.classList.toggle('is-stuck', window.scrollY > 40);
+  }
+  onScrollHeader();
+
+  /* ---------- Menu ---------- */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  function setMenu(open){
+    document.body.classList.toggle('is-menu', open);
+    document.body.classList.toggle('is-locked', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    menu.setAttribute('aria-hidden', String(!open));
+  }
+  burger.addEventListener('click', function(){
+    setMenu(!document.body.classList.contains('is-menu'));
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('is-menu')) setMenu(false);
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, { rootMargin:'0px 0px -12% 0px', threshold:0.12 });
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* ---------- Statement : 行ごとに塗りが進む ---------- */
+  var stlines = document.getElementById('stlines');
+  var fills = stlines ? stlines.querySelectorAll('.stline i') : [];
+
+  /* ---------- Talent : コラージュの視差 ---------- */
+  var collageItems = Array.prototype.slice.call(document.querySelectorAll('.collage figure'));
+  var talent = document.getElementById('talent');
+
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    onScrollHeader();
+
+    // Statement の塗り
+    if(stlines && !reduce){
+      var r = stlines.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var prog = (vh * 0.85 - r.top) / (vh * 0.55);     // 0 → 1
+      prog = Math.max(0, Math.min(1, prog));
+      for(var i = 0; i < fills.length; i++){
+        var stagger = i * 0.22;                          // 行ごとに少し遅らせる
+        var p = Math.max(0, Math.min(1, (prog - stagger) / 0.46));
+        fills[i].style.setProperty('--p', (p * 100).toFixed(1) + '%');
+      }
+    }
+
+    // コラージュの視差
+    if(talent && !reduce){
+      var tr = talent.getBoundingClientRect();
+      if(tr.bottom > -200 && tr.top < window.innerHeight + 200){
+        var center = tr.top + tr.height/2 - window.innerHeight/2;
+        collageItems.forEach(function(el){
+          var sp = parseFloat(el.dataset.speed || 0);
+          el.style.transform = 'translate3d(0,' + (center * sp).toFixed(1) + 'px,0) rotate(' + (el.dataset.rot || 0) + 'deg)';
+        });
+      }
+    }
+  }
+  // 初期の傾き角を保持（CSSのrotateをJSのtransformで上書きするため）
+  collageItems.forEach(function(el){
+    var m = getComputedStyle(el).transform;
+    var deg = 0;
+    if(m && m !== 'none'){
+      var v = m.match(/matrix\(([^)]+)\)/);
+      if(v){ var a = v[1].split(','); deg = Math.round(Math.atan2(parseFloat(a[1]), parseFloat(a[0])) * 180 / Math.PI); }
+    }
+    el.dataset.rot = deg;
+  });
+
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(frame); }
+  }, { passive:true });
+  window.addEventListener('resize', frame);
+  frame();
+})();
+</script>
+</body>
+</html>
